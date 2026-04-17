@@ -1,0 +1,83 @@
+$bg-dark: #0a0a0a;
+$card-bg: #111111;
+$text-light: #ffffff;
+$text-muted: #888888;
+$border-color: rgba(255, 255, 255, 0.05);
+
+.features-section {
+  padding: 4rem 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+
+  .features-container {
+    display: grid;
+    // Creates a flexible 2-column grid. It will drop to 1 column on smaller screens automatically.
+    // grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+}
+
+.span-1 {
+  grid-column: span 1;
+}
+
+.span-2 {
+  grid-column: span 2;
+}
+
+.feature-card {
+  background-color: $card-bg;
+  border: 1px solid $border-color;
+  border-radius: 8px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  position: relative; // Required for absolute positioning of watermarks
+  overflow: hidden;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  .feature-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    color: #3b82f6; // Accent color for icons
+  }
+
+  .feature-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: $text-light;
+    margin: 0 0 1rem 0;
+    letter-spacing: -0.5px;
+  }
+
+  .feature-description {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: $text-muted;
+    margin: 0;
+  }
+}
+
+// responsive behaviour for smaller screens
+@media (max-width: 900px) {
+  .features-section .features-container {
+    grid-template-columns: 1fr;
+  }
+
+  .span-1,
+  .span-2 {
+    grid-column: span 1;
+  }
+
+  .feature-card .feature-content {
+    max-width: 100%;
+  }
+}

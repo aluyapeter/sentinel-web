@@ -1,0 +1,92 @@
+// Variables (We'll move these to a global file later, but let's keep it scoped for now)
+$bg-dark: #0a0a0a;
+$text-light: #ffffff;
+$text-muted: #888888;
+$accent-color: #ffffff;
+
+.site-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1rem;
+  background-color: $bg-dark;
+  color: $text-light;
+  // border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+
+  .header-brand {
+    .logo {
+      font-weight: 800;
+      letter-spacing: 1px;
+      font-size: 1.2rem;
+    }
+  }
+
+  .header-nav {
+    ul {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+
+      li {
+        a {
+          color: $text-muted;
+          text-decoration: none;
+          font-size: 0.9rem;
+          font-weight: 500;
+          transition: color 0.2s ease;
+
+          &:hover {
+            color: $text-light;
+          }
+        }
+
+        &.active a {
+          color: $text-light;
+          border-bottom: 2px solid $accent-color;
+          padding-bottom: 0.2rem;
+        }
+      }
+    }
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+
+    .btn-create {
+      background-color: $text-light;
+      color: $bg-dark;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      font-weight: 600;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: opacity 0.2s ease;
+
+      &:hover {
+        opacity: 0.9;
+      }
+    }
+
+    .ver-line {
+      //   color: blue;
+      display: inline-block; // Required for height/width on a span
+      width: 2px;
+      height: 30px;
+      opacity: 0.1;
+      //   border-bottom: 2px solid red;
+      background-color: grey;
+      //   margin: 0 10px; // Optional: adds horizontal spacing
+      vertical-align: middle;
+    }
+
+    .icon-placeholder {
+      cursor: pointer;
+      font-size: 1.2rem;
+    }
+  }
+}
