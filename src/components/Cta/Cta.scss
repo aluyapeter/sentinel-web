@@ -1,0 +1,92 @@
+$bg-dark: #0a0a0a;
+$text-light: #ffffff;
+$text-dark: #111111;
+$text-muted-dark: #555555;
+
+.cta-section {
+  padding: 6rem 3rem;
+  display: flex;
+  justify-content: center; // Centres the container horizontally
+  align-items: center;
+
+  .cta-container {
+    background-color: $text-light;
+    color: $text-dark;
+    padding: 5rem 4rem;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 900px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+
+    .cta-title {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.1;
+      margin: 0 0 1.5rem 0;
+      letter-spacing: -1.5px;
+    }
+
+    .cta-description {
+      font-size: 1.1rem;
+      color: $text-muted-dark;
+      margin: 0 auto 3rem auto;
+      line-height: 1.6;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+
+      button {
+        padding: 1rem 2rem;
+        font-size: 1rem;
+        font-weight: 600;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+      }
+
+      .btn-dark {
+        background-color: $text-dark;
+        color: $text-light;
+        border: 2px solid $text-dark;
+
+        &:hover {
+          background-color: #222222;
+          border-color: #222222;
+        }
+      }
+
+      .btn-outline {
+        background-color: transparent;
+        color: $text-dark;
+        border: 2px solid #e0e0e0;
+
+        &:hover {
+          border-color: $text-dark;
+        }
+      }
+    }
+  }
+}
+
+// Responsive tweak for mobile
+@media (max-width: 768px) {
+  .cta-section .cta-container {
+    padding: 3rem 2rem;
+
+    .cta-title {
+      font-size: 2.5rem;
+    }
+
+    .cta-actions {
+      flex-direction: column;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}
